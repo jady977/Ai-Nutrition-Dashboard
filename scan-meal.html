@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Your Meal - AI Nutrition Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+
+        .scan-container {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .scan-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #e1f5fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #3498db;
+            font-size: 40px;
+        }
+
+        .scan-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .scan-btn:hover {
+            background: #2980b9;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .result-card h3 {
+            color: #3498db;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nutrition-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nutrition-item:last-child {
+            border-bottom: none;
+        }
+
+        .nutrition-label {
+            font-weight: 600;
+        }
+
+        .nutrition-value {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .add-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .add-btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-camera"></i> Scan Your Meal</h1>
+            <p>Use AI to analyze your food and track nutrition</p>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="ai-nutrition.html" class="nav-btn"><i class="fas fa-apple-alt"></i> AI Nutrition</a>
+                <a href="profile.html" class="nav-btn"><i class="fas fa-user"></i> Profile</a>
+                <a href="meal-plan.html" class="nav-btn"><i class="fas fa-utensils"></i> Today's Meal Plan</a>
+                <a href="scan-meal.html" class="nav-btn"><i class="fas fa-camera"></i> Scan Your Meal</a>
+                <a href="health-tracker.html" class="nav-btn"><i class="fas fa-heartbeat"></i> Health Tracker</a>
+                <a href="weekly-feedback.html" class="nav-btn"><i class="fas fa-chart-line"></i> Weekly Feedback</a>
+            </div>
+        </div>
+
+        <div class="scan-container">
+            <div class="scan-icon">
+                <i class="fas fa-camera"></i>
+            </div>
+            <h3>Scan Your Meal</h3>
+            <p>Point your camera at your meal to get instant nutritional information</p>
+            <button class="scan-btn">Start Scanning</button>
+        </div>
+
+        <div class="result-card">
+            <h3><i class="fas fa-clipboard-list"></i> Last Scan Result</h3>
+            <div class="nutrition-item">
+                <div class="nutrition-label">Calories</div>
+                <div class="nutrition-value">430 kcal</div>
+            </div>
+            <div class="nutrition-item">
+                <div class="nutrition-label">Protein</div>
+                <div class="nutrition-value">12 g</div>
+            </div>
+            <div class="nutrition-item">
+                <div class="nutrition-label">Carbs</div>
+                <div class="nutrition-value">70 g</div>
+            </div>
+            <button class="add-btn">
+                <i class="fas fa-plus"></i> Add to Daily Log
+            </button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Meal Plan - AI Nutrition Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+
+        .meal-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e1f5fe;
+        }
+
+        .meal-title {
+            color: #3498db;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meal-calories {
+            background: #e1f5fe;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .meal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .meal-item:last-child {
+            border-bottom: none;
+        }
+
+        .meal-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .meal-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e1f5fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3498db;
+        }
+
+        .meal-details h4 {
+            margin-bottom: 5px;
+        }
+
+        .meal-details p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .meal-kcal {
+            font-weight: 600;
+            color: #3498db;
+        }
+
+        .ai-suggestion {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .ai-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .ai-btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-utensils"></i> Today's Meal Plan</h1>
+            <p>Your personalized nutrition plan for today</p>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="ai-nutrition.html" class="nav-btn"><i class="fas fa-apple-alt"></i> AI Nutrition</a>
+                <a href="profile.html" class="nav-btn"><i class="fas fa-user"></i> Profile</a>
+                <a href="meal-plan.html" class="nav-btn"><i class="fas fa-utensils"></i> Today's Meal Plan</a>
+                <a href="scan-meal.html" class="nav-btn"><i class="fas fa-camera"></i> Scan Your Meal</a>
+                <a href="health-tracker.html" class="nav-btn"><i class="fas fa-heartbeat"></i> Health Tracker</a>
+                <a href="weekly-feedback.html" class="nav-btn"><i class="fas fa-chart-line"></i> Weekly Feedback</a>
+            </div>
+        </div>
+
+        <div class="meal-section">
+            <div class="meal-header">
+                <h2 class="meal-title"><i class="fas fa-sun"></i> Breakfast</h2>
+                <div class="meal-calories">380 kcal</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-info">
+                    <div class="meal-icon">
+                        <i class="fas fa-bowl-food"></i>
+                    </div>
+                    <div class="meal-details">
+                        <h4>Oats with Fruits</h4>
+                        <p>High in fiber and protein</p>
+                    </div>
+                </div>
+                <div class="meal-kcal">380 kcal</div>
+            </div>
+        </div>
+
+        <div class="meal-section">
+            <div class="meal-header">
+                <h2 class="meal-title"><i class="fas fa-sun"></i> Lunch</h2>
+                <div class="meal-calories">630 kcal</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-info">
+                    <div class="meal-icon">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <div class="meal-details">
+                        <h4>Grilled Chicken + Rice</h4>
+                        <p>Balanced protein and carbs</p>
+                    </div>
+                </div>
+                <div class="meal-kcal">630 kcal</div>
+            </div>
+        </div>
+
+        <div class="meal-section">
+            <div class="meal-header">
+                <h2 class="meal-title"><i class="fas fa-moon"></i> Dinner</h2>
+                <div class="meal-calories">280 kcal</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-info">
+                    <div class="meal-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="meal-details">
+                        <h4>Veggie Salad</h4>
+                        <p>Light and nutritious</p>
+                    </div>
+                </div>
+                <div class="meal-kcal">280 kcal</div>
+            </div>
+        </div>
+
+        <div class="meal-section">
+            <div class="meal-header">
+                <h2 class="meal-title"><i class="fas fa-apple-alt"></i> Snacks</h2>
+                <div class="meal-calories">205 kcal</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-info">
+                    <div class="meal-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="meal-details">
+                        <h4>Apple</h4>
+                        <p>Natural sweetness</p>
+                    </div>
+                </div>
+                <div class="meal-kcal">95 kcal</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-info">
+                    <div class="meal-icon">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <div class="meal-details">
+                        <h4>Yogurt</h4>
+                        <p>Protein-rich snack</p>
+                    </div>
+                </div>
+                <div class="meal-kcal">110 kcal</div>
+            </div>
+        </div>
+
+        <div class="ai-suggestion">
+            <button class="ai-btn">
+                <i class="fas fa-robot"></i> Change Meal with AI
+            </button>
+        </div>
+    </div>
+</body>
+</html>
